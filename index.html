@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Master 3D | Pro Dashboard</title>
+    <meta name="description" content="Dashboard Manajemen Jadwal Harian Pro">
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+</head>
+<body data-theme="dark">
+    <!-- Login System -->
+    <div id="login-overlay">
+        <div class="login-card">
+            <i class="fas fa-shield-halved lock-icon"></i>
+            <h2>Security Portal</h2>
+            <p>Masukkan kunci akses untuk masuk ke dashboard</p>
+            <form id="login-form">
+                <input type="password" id="password-input" placeholder="••••••" required autofocus>
+                <button type="submit">UNLOCK SYSTEM</button>
+            </form>
+            <p id="login-error" class="error-msg"></p>
+        </div>
+    </div>
+
+    <div id="canvas-container"></div>
+
+    <div class="app-layout" id="main-content" style="display: none;">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">TM<span>3D</span></div>
+            </div>
+            <div class="sidebar-menu">
+                <a href="#" class="menu-item active" data-section="dashboard">
+                    <i class="fas fa-home"></i> <span>Dashboard</span>
+                </a>
+                <a href="#" class="menu-item" data-section="reports">
+                    <i class="fas fa-chart-pie"></i> <span>Laporan</span>
+                </a>
+                <a href="#" class="menu-item" data-section="schedule">
+                    <i class="fas fa-calendar-alt"></i> <span>Jadwal</span>
+                </a>
+                <a href="#" class="menu-item" data-section="settings">
+                    <i class="fas fa-cog"></i> <span>Pengaturan</span>
+                </a>
+            </div>
+            <div class="sidebar-footer">
+                <button id="logout-btn" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> <span>Log Out</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="content-area">
+            <header class="top-header">
+                <div id="datetime-display" class="datetime"></div>
+                <button id="theme-btn" class="theme-btn-inline">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </header>
+
+            <!-- Sections -->
+            <div id="section-dashboard" class="app-section active">
+                <section class="input-section">
+                    <form id="task-form" class="form-layout">
+                        <div class="input-row">
+                            <input type="text" id="task-input" placeholder="Apa rencana hebatmu hari ini?" required>
+                            <input type="date" id="task-date" required>
+                        </div>
+                        <button type="submit" class="add-btn">
+                            <i class="fas fa-plus-circle"></i> TAMBAH RENCANA
+                        </button>
+                    </form>
+                </section>
+                <div id="task-list" class="task-list"></div>
+            </div>
+
+            <div id="section-reports" class="app-section">
+                <div class="report-grid">
+                    <div class="report-card">
+                        <h3>Total Tugas</h3>
+                        <div id="stat-total" class="stat-value">0</div>
+                    </div>
+                    <div class="report-card completed">
+                        <h3>Selesai</h3>
+                        <div id="stat-completed" class="stat-value">0</div>
+                    </div>
+                    <div class="report-card pending">
+                        <h3>Menunggu</h3>
+                        <div id="stat-pending" class="stat-value">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="section-schedule" class="app-section">
+                <div class="schedule-header">
+                    <h2>Daftar Jadwal Lengkap</h2>
+                </div>
+                <div id="schedule-list" class="task-list"></div>
+            </div>
+
+            <div id="section-settings" class="app-section">
+                <div class="settings-card">
+                    <h2>Pengaturan</h2>
+                    <div class="setting-item">
+                        <span>Keamanan: Auto Log-out (1 Menit)</span>
+                        <div class="status-badge active">Aktif</div>
+                    </div>
+                    <div class="setting-item">
+                        <span>Pemberitahuan WhatsApp: 06:00 WIT</span>
+                        <div class="status-badge active">Aktif</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="wa-status" id="wa-reminder" style="display: none;">
+        <i class="fab fa-whatsapp"></i>
+        <span>Reminders Active</span>
+    </div>
+
+    <script type="module" src="./main.js"></script>
+</body>
+</html>
